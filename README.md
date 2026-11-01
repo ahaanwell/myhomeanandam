@@ -34,3 +34,10 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Blog API configuration
+
+Set `BLOG_API_URL` to the blog collection endpoint and `BLOG_API_KEY` to its
+server-side API key in the deployment environment. The API key must not use a
+`NEXT_PUBLIC_` prefix. Existing `NEXT_PUBLIC_API` and `NEXT_PUBLIC_API_KEY`
+variables are temporarily supported for compatibility.

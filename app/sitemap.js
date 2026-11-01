@@ -1,29 +1,29 @@
-export default async function sitemap() {
-  const baseUrl = "https://www.myhomeanandam.com";
+import { fetchBlogs } from "@/lib/blogs";
+import { SITE_URL } from "@/lib/seo";
 
+export const revalidate = 3600;
+
+export default async function sitemap() {
   let blogs = [];
 
   try {
-    const res = await fetch(
-      process.env.NEXT_PUBLIC_API,
-      {
-        headers: {
-          "x-api-key": process.env.NEXT_PUBLIC_API_KEY,
-        },
-        next: { revalidate: 3600 },
-      }
-    );
-
-    const data = await res.json();
-    blogs = data?.blogs ?? [];
+    blogs = await fetchBlogs();
   } catch (error) {
     console.error("Failed to fetch blogs for sitemap:", error);
   }
 
-  const blogUrls = blogs.map((blog) => ({
-    url: `${baseUrl}/${blog.slug}`,
-    lastModified: new Date(blog.updatedAt || blog.createdAt),
-  }));
+  const blogUrls = blogs.map((blog) => {
+    const url = new URL(
+      `/${encodeURIComponent(blog.slug)}`,
+      SITE_URL
+    ).toString();
+    const modified = new Date(blog.updatedAt || blog.createdAt);
+
+    return {
+      url,
+      ...(Number.isNaN(modified.getTime()) ? {} : { lastModified: modified }),
+    };
+  });
 
   const staticPages = [
     "",
@@ -32,10 +32,7 @@ export default async function sitemap() {
     "/location",
     "/master-plan",
     "/amenities",
-  ].map((path) => ({
-    url: `${baseUrl}${path}`,
-    lastModified: new Date(),
-  }));
+  ].map((path) => ({ url: new URL(path, SITE_URL).toString() }));
 
   return [...staticPages, ...blogUrls];
 }

@@ -1,26 +1,12 @@
 import { notFound } from "next/navigation";
 import BlogDetailsPage from "./BlogDetailsPage";
+import { fetchBlogBySlug } from "@/lib/blogs";
+import { SITE_URL } from "@/lib/seo";
 
-
-async function fetchBlogDetails(slug) {
-  try {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_API}/slug/${slug}`, {
-      headers: { "x-api-key": process.env.NEXT_PUBLIC_API_KEY },
-      next: { revalidate: 3600 },
-    });
-
-    if (!res.ok) return null;
-    const blogData = await res.json();
-    return blogData || null;
-  } catch (err) {
-    console.error("Fetch blog error:", err?.message);
-    return null;
-  }
-}
 export default async function Page({ params }) {
   const resolvedParams = await params;
   const { blog } = resolvedParams;
-  const blogData = await fetchBlogDetails(blog);
+  const blogData = await fetchBlogBySlug(blog);
   if (!blogData) notFound();
   return <BlogDetailsPage blogData={blogData} />
 }
@@ -29,16 +15,21 @@ export async function generateMetadata({ params }) {
   const resolvedParams = await params;
   const { blog } = resolvedParams;
 
-  const blogData = await fetchBlogDetails(blog)
+  const blogData = await fetchBlogBySlug(blog)
   if (!blogData) return {};
 
+  const title = blogData?.metaTitle || blogData?.title;
+  const description = blogData?.metaDescription || "";
+
   return {
-    alternates: { canonical: `/${blog}` },
-    title: blogData?.metaTitle || blogData?.title,
-    description: blogData?.metaDescription || "",
+    alternates: {
+      canonical: `${SITE_URL}/${encodeURIComponent(blog)}`,
+    },
+    title,
+    description,
     openGraph: {
-      title: blogData?.metaTitle || blogData?.title,
-      description: blogData?.metaDescription || "",
+      title,
+      description,
       images: blogData?.featuredImage
         ? [
             {
@@ -53,8 +44,8 @@ export async function generateMetadata({ params }) {
     },
     twitter: {
       card: "summary_large_image",
-      title: blogData?.metaTitle || blogData?.title,
-      description: blogData?.metaDescription || "",
+      title,
+      description,
       images: blogData?.featuredImage ? [blogData?.featuredImage?.url] : [],
     },
   };

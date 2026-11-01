@@ -1,19 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
-async function getBlogs() {
-  const res = await fetch(process.env.NEXT_PUBLIC_API || "https://m2nblogcmsapi.vercel.app/api/blogs/project/my-home-anandam", {
-    headers: { "x-api-key": process.env.NEXT_PUBLIC_API_KEY || "sk_my_home_anandam_0096fff0a52087fcf2d1770830f99a23aba1ab0fe3f5c768" },
-    next: { revalidate: 60 }
-  });
-  if (!res.ok) return [];
-
-  const data = await res.json();
-  return data.blogs || [];
-}
+import { fetchBlogs } from "@/lib/blogs";
 
 export default async function BlogSection() {
-
-const blogs = await getBlogs();
+  let blogs;
+  try {
+    blogs = await fetchBlogs();
+  } catch (error) {
+    console.error("Failed to load blog list:", error);
+    return null;
+  }
   if (!blogs || blogs.length === 0) return null;
   return (
     <section
