@@ -1,17 +1,12 @@
-import AboutDeveloper from "@/components/AboutDeveloper";
 import AmenitiesSection from "@/components/AmenitiesSection";
 import BlogSection from "@/components/BlogsSection";
-import EMICalculator from "@/components/Emicalculator";
-import FaqSection from "@/components/FaqSection";
 import FloorPlanSection from "@/components/FloorPlanSection";
 import GallerySection from "@/components/GallerySection";
 import HeroSection from "@/components/HeroSection";
-import InvestmentSection from "@/components/InvestmentSection";
 import LocationSection from "@/components/LocationSection";
 import MasterPlanSection from "@/components/MasterPlanSection";
 import PriceListSection from "@/components/PriceListSection";
 import ProjectHighlights from "@/components/ProjectHighlights";
-import ReraLegalAndApproval from "@/components/ReraLegalAndApproval";
 import { SITE_URL, HOME_TITLE, HOME_DESCRIPTION, projectNode } from "@/lib/seo";
 
 // Title, description and social tags come from the root layout defaults
@@ -94,16 +89,11 @@ export default function Home() {
     <HeroSection/>
     <ProjectHighlights/>
     <PriceListSection/>
-    <EMICalculator/>
     <FloorPlanSection/>
     <MasterPlanSection/>
     <AmenitiesSection/>
     <GallerySection/>
     <LocationSection/>
-    <InvestmentSection/>
-    <ReraLegalAndApproval/>
-    <AboutDeveloper/>
-    <FaqSection/>
     <BlogSection/>
     </>
   );
